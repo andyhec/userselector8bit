@@ -75,7 +75,7 @@ body {
     word-break: break-all;
 }
 
-/* UFO Animation */
+/* Space Invaders Alien */
 .ufo-container {
     position: relative;
     width: 100%;
@@ -88,60 +88,114 @@ body {
 
 .ufo {
     position: relative;
-    width: 80px;
-    height: 40px;
+    width: 50px;
+    height: 35px;
     animation: ufo-fly 2s ease-in-out;
 }
 
+/* Alien body - top row */
 .ufo-top {
-    width: 80px;
-    height: 20px;
-    background: linear-gradient(to bottom, #00ff00, #00cc00);
-    border-radius: 10px 10px 0 0;
-    border: 2px solid #00ff00;
-    position: relative;
-    box-shadow: 0 0 10px #00ff00, inset 0 0 5px rgba(0, 255, 0, 0.5);
+    width: 50px;
+    height: 4px;
+    background: 
+        linear-gradient(90deg,
+            transparent 0%, transparent 4px,
+            #00ff00 4px, #00ff00 8px,
+            transparent 8px, transparent 16px,
+            #00ff00 16px, #00ff00 20px,
+            transparent 20px, transparent 30px,
+            #00ff00 30px, #00ff00 34px,
+            transparent 34px, transparent 42px,
+            #00ff00 42px, #00ff00 46px,
+            transparent 46px, transparent 50px
+        );
+    box-shadow: 0 0 8px #00ff00;
 }
 
-.ufo-top::before,
-.ufo-top::after {
-    content: '';
-    position: absolute;
-    width: 8px;
-    height: 8px;
-    background: #ffff00;
-    border-radius: 50%;
-    top: 50%;
-    transform: translateY(-50%);
-    box-shadow: 0 0 5px #ffff00;
+/* Alien middle section */
+.ufo-middle {
+    width: 50px;
+    height: 4px;
+    background:
+        linear-gradient(90deg,
+            transparent 0%, transparent 2px,
+            #00ff00 2px, #00ff00 10px,
+            transparent 10px, transparent 14px,
+            #00ff00 14px, #00ff00 18px,
+            transparent 18px, transparent 32px,
+            #00ff00 32px, #00ff00 36px,
+            transparent 36px, transparent 40px,
+            #00ff00 40px, #00ff00 48px,
+            transparent 48px, transparent 50px
+        );
+    box-shadow: 0 0 8px #00ff00;
+    margin-top: 2px;
 }
 
-.ufo-top::before {
-    left: 15px;
+/* Alien body row 3 */
+.ufo-body {
+    width: 50px;
+    height: 4px;
+    background:
+        linear-gradient(90deg,
+            transparent 0%, transparent 0px,
+            #00ff00 0px, #00ff00 50px
+        );
+    box-shadow: 0 0 8px #00ff00;
+    margin-top: 2px;
 }
 
-.ufo-top::after {
-    right: 15px;
+/* Alien body row 4 */
+.ufo-body2 {
+    width: 50px;
+    height: 4px;
+    background:
+        linear-gradient(90deg,
+            #00ff00 0px, #00ff00 50px
+        );
+    box-shadow: 0 0 8px #00ff00;
+    margin-top: 2px;
 }
 
+/* Alien middle bottom */
+.ufo-body3 {
+    width: 50px;
+    height: 4px;
+    background:
+        linear-gradient(90deg,
+            transparent 0%, transparent 2px,
+            #00ff00 2px, #00ff00 8px,
+            transparent 8px, transparent 12px,
+            #00ff00 12px, #00ff00 16px,
+            transparent 16px, transparent 34px,
+            #00ff00 34px, #00ff00 38px,
+            transparent 38px, transparent 42px,
+            #00ff00 42px, #00ff00 48px,
+            transparent 48px, transparent 50px
+        );
+    box-shadow: 0 0 8px #00ff00;
+    margin-top: 2px;
+}
+
+/* Alien bottom */
 .ufo-bottom {
-    width: 60px;
-    height: 15px;
-    background: linear-gradient(to bottom, #00cc00, #009900);
-    border-radius: 0 0 5px 5px;
-    border: 2px solid #00ff00;
-    margin: 0 auto;
-    box-shadow: 0 0 10px #00ff00;
-}
-
-.ufo-beam {
-    width: 40px;
-    height: 60px;
-    background: linear-gradient(to bottom, rgba(0, 255, 255, 0.6), transparent);
-    border-left: 2px solid rgba(0, 255, 255, 0.4);
-    border-right: 2px solid rgba(0, 255, 255, 0.4);
-    margin: 0 auto;
-    animation: beam-pulse 0.5s infinite;
+    width: 50px;
+    height: 4px;
+    background:
+        linear-gradient(90deg,
+            transparent 0%, transparent 4px,
+            #00ff00 4px, #00ff00 8px,
+            transparent 8px, transparent 16px,
+            #00ff00 16px, #00ff00 20px,
+            transparent 20px, transparent 30px,
+            #00ff00 30px, #00ff00 34px,
+            transparent 34px, transparent 42px,
+            #00ff00 42px, #00ff00 46px,
+            transparent 46px, transparent 50px
+        );
+    box-shadow: 0 0 8px #00ff00;
+    margin-top: 2px;
+    margin-bottom: 2px;
 }
 
 @keyframes ufo-fly {
@@ -158,15 +212,6 @@ body {
     100% {
         transform: translateX(0) translateY(0);
         opacity: 0;
-    }
-}
-
-@keyframes beam-pulse {
-    0%, 100% {
-        opacity: 0.6;
-    }
-    50% {
-        opacity: 1;
     }
 }
 
