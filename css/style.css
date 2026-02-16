@@ -51,11 +51,21 @@ body {
     padding: 40px;
     text-align: center;
     margin-bottom: 20px;
-    min-height: 120px;
+    min-height: 200px;
     display: flex;
     align-items: center;
     justify-content: center;
     box-shadow: inset 0 0 10px rgba(0, 255, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.ufo-placeholder,
+.user-name-revealed {
+    font-size: 2em;
+    color: #00ff00;
+    text-shadow: 0 0 10px #00ff00;
+    word-break: break-all;
 }
 
 .user-name {
@@ -63,6 +73,140 @@ body {
     color: #00ff00;
     text-shadow: 0 0 10px #00ff00;
     word-break: break-all;
+}
+
+/* UFO Animation */
+.ufo-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.ufo {
+    position: relative;
+    width: 80px;
+    height: 40px;
+    animation: ufo-fly 2s ease-in-out;
+}
+
+.ufo-top {
+    width: 80px;
+    height: 20px;
+    background: linear-gradient(to bottom, #00ff00, #00cc00);
+    border-radius: 10px 10px 0 0;
+    border: 2px solid #00ff00;
+    position: relative;
+    box-shadow: 0 0 10px #00ff00, inset 0 0 5px rgba(0, 255, 0, 0.5);
+}
+
+.ufo-top::before,
+.ufo-top::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #ffff00;
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    box-shadow: 0 0 5px #ffff00;
+}
+
+.ufo-top::before {
+    left: 15px;
+}
+
+.ufo-top::after {
+    right: 15px;
+}
+
+.ufo-bottom {
+    width: 60px;
+    height: 15px;
+    background: linear-gradient(to bottom, #00cc00, #009900);
+    border-radius: 0 0 5px 5px;
+    border: 2px solid #00ff00;
+    margin: 0 auto;
+    box-shadow: 0 0 10px #00ff00;
+}
+
+.ufo-beam {
+    width: 40px;
+    height: 60px;
+    background: linear-gradient(to bottom, rgba(0, 255, 255, 0.6), transparent);
+    border-left: 2px solid rgba(0, 255, 255, 0.4);
+    border-right: 2px solid rgba(0, 255, 255, 0.4);
+    margin: 0 auto;
+    animation: beam-pulse 0.5s infinite;
+}
+
+@keyframes ufo-fly {
+    0% {
+        transform: translateX(-200px) translateY(-100px);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(0) translateY(0);
+        opacity: 0;
+    }
+}
+
+@keyframes beam-pulse {
+    0%, 100% {
+        opacity: 0.6;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+.abductee {
+    font-size: 1.5em;
+    color: #ffff00;
+    text-shadow: 0 0 10px #00ffff;
+    animation: float-up 2s ease-in-out forwards;
+    opacity: 0;
+}
+
+@keyframes float-up {
+    0% {
+        transform: translateY(40px);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-80px);
+        opacity: 0;
+    }
+}
+
+#userDisplay.reveal-animation {
+    animation: screen-flash 0.2s;
+}
+
+@keyframes screen-flash {
+    0%, 100% {
+        background: #1a1a1a;
+    }
+    50% {
+        background: #003300;
+        box-shadow: inset 0 0 20px rgba(0, 255, 0, 0.5);
+    }
 }
 
 .button-panel {
@@ -85,13 +229,13 @@ body {
     text-transform: uppercase;
 }
 
-.pixel-button:hover {
+.pixel-button:hover:not(:disabled) {
     transform: translate(-2px, -2px);
     box-shadow: 6px 6px 0px #ff00ff;
     background: #ffff00;
 }
 
-.pixel-button:active {
+.pixel-button:active:not(:disabled) {
     transform: translate(2px, 2px);
     box-shadow: 2px 2px 0px #ff00ff;
 }

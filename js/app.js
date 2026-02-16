@@ -16,6 +16,7 @@ function parseUsers() {
 let users = [];
 let remaining = [];
 let selected = [];
+let isAnimating = false;
 
 function initializeApp() {
     users = parseUsers();
@@ -33,13 +34,16 @@ function updateDisplay() {
         document.getElementById('userDisplay').textContent = 'ALL DONE!';
         document.getElementById('selectBtn').disabled = true;
     } else {
-        //document.getElementById('userDisplay').textContent = '?';
+        // document.getElementById('userDisplay').innerHTML = '<div class="ufo-placeholder">?</div>';
         document.getElementById('selectBtn').disabled = false;
     }
 }
 
 function selectUser() {
-    if (remaining.length === 0) return;
+    if (remaining.length === 0 || isAnimating) return;
+    
+    isAnimating = true;
+    document.getElementById('selectBtn').disabled = true;
     
     const randomIndex = Math.floor(Math.random() * remaining.length);
     const selectedUser = remaining[randomIndex];
@@ -47,8 +51,33 @@ function selectUser() {
     selected.push(selectedUser);
     remaining.splice(randomIndex, 1);
     
-    document.getElementById('userDisplay').textContent = selectedUser;
-    updateDisplay();
+    animateUFO(selectedUser);
+}
+
+function animateUFO(userName) {
+    const display = document.getElementById('userDisplay');
+    display.innerHTML = `
+        <div class="ufo-container">
+            <div class="ufo">
+                <div class="ufo-top"></div>
+                <div class="ufo-bottom"></div>
+                <div class="ufo-beam"></div>
+            </div>
+            <div class="abductee">${userName}</div>
+        </div>
+    `;
+    
+    setTimeout(() => {
+        display.classList.add('reveal-animation');
+        
+        setTimeout(() => {
+            display.classList.remove('reveal-animation');
+            display.innerHTML = `<div class="user-name-revealed">${userName}</div>`;
+            updateDisplay();
+            isAnimating = false;
+            document.getElementById('selectBtn').disabled = false;
+        }, 1500);
+    }, 500);
 }
 
 function resetApp() {
