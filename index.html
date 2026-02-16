@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8-Bit User Selector</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="pixel-title">USER SELECTOR</h1>
+        
+        <div class="game-screen">
+            <div class="character-display">
+                <div id="userDisplay" class="user-name">---</div>
+            </div>
+            
+            <div class="button-panel">
+                <button id="selectBtn" class="pixel-button">SELECT</button>
+                <button id="resetBtn" class="pixel-button">RESET</button>
+            </div>
+            
+            <div class="status">
+                <p>Selected: <span id="selectedCount">0</span>/<span id="totalCount">0</span></p>
+            </div>
+        </div>
+        
+        <div class="remaining-users">
+            <h2>REMAINING:</h2>
+            <div id="remainingList" class="user-list"></div>
+        </div>
+    </div>
+    <script src="js/app.js"></script>
+</body>
+</html>
